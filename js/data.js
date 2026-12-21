@@ -249,10 +249,13 @@ window.SITE = {
   ],
 
   /* ---------------- ПОСЛУГИ ----------------
-     price — ціна за 1 фото в USD (число) або null = «за запитом».
-     Курси валют для перемикача — у rates.                               */
+     price — ціна «від» за 1 фото в USD (число) або null = «за запитом».
+     Ціни — стартові, за ринковими орієнтирами грудня 2026:
+       Україна: 100–500 грн за фото; світ: beauty $20–50, e-commerce $3–12.
+     Курси валют для перемикача — у rates (скільки одиниць валюти за $1).
+     Курс НБУ на 15.12.2026: $1 = 45,34 грн, €1 = 48,79 грн.          */
   currency: "USD",
-  rates: { USD: 1, EUR: null, UAH: null },
+  rates: { USD: 1, EUR: 0.93, UAH: 45.3 },
 
   services: [
     {
@@ -260,44 +263,44 @@ window.SITE = {
       title: { en: "Beauty retouch (high-end)", uk: "Beauty-ретуш (high-end)" },
       short: { en: "Glass skin that still has pores. Eyes, brows, lips and hair — polished, never plastic.", uk: "«Скляна» шкіра, на якій лишаються пори. Очі, брови, губи й волосся — доглянуті, але не пластикові." },
       includes: { en: "Skin with texture, dodge & burn, eyes, brows, lips, hair, colour", uk: "Шкіра з текстурою, dodge & burn, очі, брови, губи, волосся, колір" },
-      price: null, time: { en: "1–3 days", uk: "1–3 дні" }
+      price: 15, time: { en: "1–3 days", uk: "1–3 дні" }
     },
     {
       id: "natural", example: "ekaterina-natural-skin",
       title: { en: "Natural skin retouch", uk: "Natural skin ретуш" },
       short: { en: "A delicate clean-up that keeps the person recognisable.", uk: "Делікатна чистка, після якої людину легко впізнати." },
       includes: { en: "Delicate cleanup, no “plastic” effect", uk: "Делікатна чистка, без «пластику»" },
-      price: null, time: { en: "1–2 days", uk: "1–2 дні" }
+      price: 10, time: { en: "1–2 days", uk: "1–2 дні" }
     },
     {
       id: "fashion", example: "arina-fashion-color", home: true,
       title: { en: "Fashion retouch", uk: "Fashion-ретуш" },
       short: { en: "Skin, body, fabric and background — a clean editorial frame ready for print.", uk: "Шкіра, тіло, тканина й фон — чистий editorial-кадр, готовий до друку." },
       includes: { en: "Skin, clothing, folds, shape, background, colour", uk: "Шкіра, одяг, складки, форма, фон, колір" },
-      price: null, time: { en: "2–3 days", uk: "2–3 дні" }
+      price: 15, time: { en: "2–3 days", uk: "2–3 дні" }
     },
     {
       id: "commercial", example: "ekaterina-natural-skin", home: true,
       title: { en: "Commercial / e-commerce", uk: "Commercial / e-commerce" },
       short: { en: "Consistent series for brands: product, background, shadows and colour that match.", uk: "Однакові серії для брендів: продукт, фон, тіні й колір, що збігаються." },
       includes: { en: "Product, background, shadows, series of identical frames", uk: "Предмет, фон, тіні, серії однакових кадрів" },
-      price: null, time: { en: "by volume", uk: "за обсягом" }
+      price: 5, time: { en: "by volume", uk: "за обсягом" }
     },
     {
       id: "color", example: "blue-motion-grading",
       title: { en: "Colour grading", uk: "Кольорокорекція" },
       short: { en: "A signature colour and one mood across the whole series.", uk: "Авторський колір і один настрій для всієї серії." },
       includes: { en: "Signature colour, series style", uk: "Авторський колір, стиль серії" },
-      price: null, time: { en: "1–2 days", uk: "1–2 дні" }
+      price: 5, time: { en: "1–2 days", uk: "1–2 дні" }
     }
   ],
 
   urgent: { percent: 50, time: { en: "24 hours", uk: "24 год" } },
 
   packages: [
-    { id: "start", photos: 5, discount: null, title: { en: "Start", uk: "Старт" } },
-    { id: "portfolio", photos: 15, discount: null, recommended: true, title: { en: "Portfolio", uk: "Портфоліо" } },
-    { id: "brand", photos: 30, plus: true, discount: null, title: { en: "Brand", uk: "Бренд" } }
+    { id: "start", photos: 5, discount: 5, title: { en: "Start", uk: "Старт" } },
+    { id: "portfolio", photos: 15, discount: 10, recommended: true, title: { en: "Portfolio", uk: "Портфоліо" } },
+    { id: "brand", photos: 30, plus: true, discount: 15, title: { en: "Brand", uk: "Бренд" } }
   ],
 
   revisions: 2,
