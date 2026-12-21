@@ -73,7 +73,7 @@
     { href: "about.html", page: "about", t: { en: "About", uk: "Про мене" } },
     { href: "reviews.html", page: "reviews", t: { en: "Reviews", uk: "Відгуки" } },
     { href: "contact.html", page: "contact", t: { en: "Contact", uk: "Контакти" } }
-  ];
+  ].filter((n) => n.page !== "reviews" || S.reviews.length); // «Відгуки» з'являться в меню, щойно в data.js буде перший відгук
   const C = S.contacts;
   const socials = [
     { k: "instagram", href: C.instagram, t: "Instagram" },
