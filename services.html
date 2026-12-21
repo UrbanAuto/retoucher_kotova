@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Services & Prices — Photo Retouching | RETOUCHER | KOTOVA</title>
+  <meta name="description" content="Beauty, natural skin, fashion, commercial retouch and colour grading: what is included, turnaround, packages and a price calculator.">
+  <link rel="canonical" href="https://urbanauto.github.io/retoucher_kotova/services.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RETOUCHER | KOTOVA">
+  <meta property="og:title" content="Services & Prices — Photo Retouching | RETOUCHER | KOTOVA">
+  <meta property="og:description" content="Beauty, natural skin, fashion, commercial retouch and colour grading: what is included, turnaround, packages and a price calculator.">
+  <meta property="og:url" content="https://urbanauto.github.io/retoucher_kotova/services.html">
+  <meta property="og:image" content="https://urbanauto.github.io/retoucher_kotova/assets/og.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* мова, тема і прелоадер — до першого кадру, щоб нічого не блимало */
+    (function () {
+      var d = document.documentElement, l, t;
+      try {
+        l = new URLSearchParams(location.search).get("lang");
+        if (l === "uk" || l === "en") localStorage.setItem("lang", l);
+        l = localStorage.getItem("lang");
+        t = localStorage.getItem("theme");
+        if (!sessionStorage.getItem("pl")) d.classList.add("pl");
+      } catch (e) {}
+      if (!l) l = /^(uk|ru)/i.test(navigator.language || "") ? "uk" : "en";
+      d.lang = l;
+      if (t) d.dataset.theme = t;
+      d.classList.add("js");
+    })();
+  </script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="services" class="" data-title-en="Services & Prices — Photo Retouching | RETOUCHER | KOTOVA" data-title-uk="Послуги і ціни — ретуш фото | RETOUCHER | KOTOVA">
+<noscript><style>html.pl::before{display:none}[data-reveal],.img-reveal,[data-split]{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}</style></noscript>
+
+<main id="main">
+
+  <section class="container page-hero">
+    <p class="eyebrow"><span data-l="en">Services</span><span data-l="uk">Послуги</span></p>
+    <h1 class="display" data-split><span data-l="en">Services &amp; <em>prices</em></span><span data-l="uk">Послуги і <em>ціни</em></span></h1>
+    <p class="lead" data-reveal><span data-l="en">What is included, how long it takes and how we work — so you can plan your shoot without extra questions.</span><span data-l="uk">Що входить, скільки це триває і як ми працюємо — щоб ви спланували зйомку без зайвих питань.</span></p>
+  </section>
+  <section class="container" id="svc-list"></section>
+
+  <section class="section container">
+    <div class="section-head">
+      <h2 class="h2" data-split><span data-l="en">Packages</span><span data-l="uk">Пакети</span></h2>
+      <p class="muted" data-reveal><span data-l="en">For series and regular collaboration.</span><span data-l="uk">Для серій і постійної співпраці.</span></p>
+    </div>
+    <div class="packages" id="packages"></div>
+  </section>
+
+  <section class="section-sm container" id="calculator">
+    <div class="section-head">
+      <h2 class="h2" data-split><span data-l="en">Price <em>calculator</em></span><span data-l="uk">Калькулятор <em>вартості</em></span></h2>
+    </div>
+    <form id="calc" class="calc" novalidate>
+      <div class="calc-fields">
+        <div class="field field--raised"><select id="c-service" name="service"></select><label for="c-service"><span data-l="en">Type of retouch</span><span data-l="uk">Тип ретуші</span></label></div>
+        <div class="field field--raised"><input id="c-count" name="count" type="number" min="1" max="500" value="5" inputmode="numeric"><label for="c-count"><span data-l="en">Number of photos</span><span data-l="uk">Кількість фото</span></label></div>
+        <div class="consent"><input type="checkbox" id="c-urgent" name="urgent"><label for="c-urgent"><span data-l="en">Urgent — within 24 hours (+50%)</span><span data-l="uk">Терміново — за 24 години (+50%)</span></label></div>
+        <div class="field-group"><span class="eyebrow"><span data-l="en">Currency</span><span data-l="uk">Валюта</span></span><div class="seg" id="currency" role="group" aria-label="Currency"></div></div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <p class="eyebrow"><span data-l="en">Estimated total</span><span data-l="uk">Орієнтовна сума</span></p>
+          <p class="calc-total" id="calc-total" aria-live="polite"></p>
+          <p class="muted" id="calc-note"></p>
+        </div>
+        <a class="btn" id="calc-send" href="contact.html" data-magnetic><span data-l="en">Send a request with this estimate</span><span data-l="uk">Відправити заявку з цим розрахунком</span></a>
+      </div>
+    </form>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><h2 class="h2" data-split><span data-l="en">What I need <em>from you</em></span><span data-l="uk">Що потрібно <em>від вас</em></span></h2></div>
+    <div class="needs">
+      <div class="need" data-reveal><span class="need-big">RAW · TIFF · JPEG</span><p class="muted"><span data-l="en">Files in maximum quality, plus references and wishes.</span><span data-l="uk">Файли максимальної якості, референси й побажання.</span></p></div>
+      <div class="need" data-reveal style="--d:1"><span class="need-big"><span id="revisions">2</span> <span data-l="en">revision rounds</span><span data-l="uk">раунди правок</span></span><p class="muted"><span data-l="en">Included in the price.</span><span data-l="uk">Входять у вартість.</span></p></div>
+      <div class="need" data-reveal style="--d:2"><span class="need-big">50%</span><p class="muted"><span data-l="en">Prepayment before the start, the rest — before the final files.</span><span data-l="uk">Передоплата перед стартом, решта — перед фінальними файлами.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><h2 class="h2" data-split><span data-l="en">How we <em>work</em></span><span data-l="uk">Як ми <em>працюємо</em></span></h2></div>
+    <ol class="process" id="process"></ol>
+  </section>
+
+  <section class="section container cta">
+    <h2 class="h1" data-split><span data-l="en">Ready to <em>start?</em></span><span data-l="uk">Готові <em>почати?</em></span></h2>
+    <a class="btn-round" href="contact.html" data-magnetic><span data-l="en">Discuss a project</span><span data-l="uk">Обговорити проєкт</span></a>
+  </section>
+</main>
+</body>
+</html>

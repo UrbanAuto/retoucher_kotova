@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://urbanauto.github.io/retoucher_kotova/sitemap.xml

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <base href="/retoucher_kotova/">
+  <title>This frame is still in retouch — 404 | RETOUCHER | KOTOVA</title>
+  <meta name="description" content="Page not found.">
+  <link rel="canonical" href="https://urbanauto.github.io/retoucher_kotova/404.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RETOUCHER | KOTOVA">
+  <meta property="og:title" content="This frame is still in retouch — 404 | RETOUCHER | KOTOVA">
+  <meta property="og:description" content="Page not found.">
+  <meta property="og:url" content="https://urbanauto.github.io/retoucher_kotova/404.html">
+  <meta property="og:image" content="https://urbanauto.github.io/retoucher_kotova/assets/og.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* мова, тема і прелоадер — до першого кадру, щоб нічого не блимало */
+    (function () {
+      var d = document.documentElement, l, t;
+      try {
+        l = new URLSearchParams(location.search).get("lang");
+        if (l === "uk" || l === "en") localStorage.setItem("lang", l);
+        l = localStorage.getItem("lang");
+        t = localStorage.getItem("theme");
+        if (!sessionStorage.getItem("pl")) d.classList.add("pl");
+      } catch (e) {}
+      if (!l) l = /^(uk|ru)/i.test(navigator.language || "") ? "uk" : "en";
+      d.lang = l;
+      if (t) d.dataset.theme = t;
+      d.classList.add("js");
+    })();
+  </script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="404" class="" data-title-en="This frame is still in retouch — 404 | RETOUCHER | KOTOVA" data-title-uk="Цей кадр ще в ретуші — 404 | RETOUCHER | KOTOVA">
+<noscript><style>html.pl::before{display:none}[data-reveal],.img-reveal,[data-split]{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}</style></noscript>
+
+<main id="main">
+  <section class="container nf">
+    <span class="nf-code" aria-hidden="true">404</span>
+    <h1 class="h1" data-split><span data-l="en">This frame is still <em>in retouch</em></span><span data-l="uk">Цей кадр ще <em>в ретуші</em></span></h1>
+    <p class="lead muted" data-reveal><span data-l="en">The page you are looking for doesn’t exist or has moved.</span><span data-l="uk">Сторінки, яку ви шукаєте, немає або її перенесено.</span></p>
+    <div class="hero-actions" data-reveal style="margin-top:0"><a class="btn" href="index.html" data-magnetic><span data-l="en">Back to home</span><span data-l="uk">На головну</span></a><a class="btn btn--ghost" href="portfolio.html"><span data-l="en">Portfolio</span><span data-l="uk">Портфоліо</span></a></div>
+  </section>
+</main>
+</body>
+</html>

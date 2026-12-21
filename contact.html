@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Order Retouching | RETOUCHER | KOTOVA</title>
+  <meta name="description" content="Send a retouch request to Anna Kotova via the form, WhatsApp, Telegram, Instagram or email. Reply within 24 hours.">
+  <link rel="canonical" href="https://urbanauto.github.io/retoucher_kotova/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RETOUCHER | KOTOVA">
+  <meta property="og:title" content="Contact — Order Retouching | RETOUCHER | KOTOVA">
+  <meta property="og:description" content="Send a retouch request to Anna Kotova via the form, WhatsApp, Telegram, Instagram or email. Reply within 24 hours.">
+  <meta property="og:url" content="https://urbanauto.github.io/retoucher_kotova/contact.html">
+  <meta property="og:image" content="https://urbanauto.github.io/retoucher_kotova/assets/og.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* мова, тема і прелоадер — до першого кадру, щоб нічого не блимало */
+    (function () {
+      var d = document.documentElement, l, t;
+      try {
+        l = new URLSearchParams(location.search).get("lang");
+        if (l === "uk" || l === "en") localStorage.setItem("lang", l);
+        l = localStorage.getItem("lang");
+        t = localStorage.getItem("theme");
+        if (!sessionStorage.getItem("pl")) d.classList.add("pl");
+      } catch (e) {}
+      if (!l) l = /^(uk|ru)/i.test(navigator.language || "") ? "uk" : "en";
+      d.lang = l;
+      if (t) d.dataset.theme = t;
+      d.classList.add("js");
+    })();
+  </script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="contact" class="" data-title-en="Contact — Order Retouching | RETOUCHER | KOTOVA" data-title-uk="Контакти — замовити ретуш | RETOUCHER | KOTOVA">
+<noscript><style>html.pl::before{display:none}[data-reveal],.img-reveal,[data-split]{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}</style></noscript>
+
+<main id="main">
+
+  <section class="container page-hero">
+    <p class="eyebrow"><span data-l="en">Contact</span><span data-l="uk">Контакти</span></p>
+    <h1 class="display" data-split><span data-l="en">Let’s discuss your <em>project</em></span><span data-l="uk">Обговорімо ваш <em>проєкт</em></span></h1>
+    <p class="lead" data-reveal><span data-l="en">Tell me about your shoot — I reply within 24 hours.</span><span data-l="uk">Розкажіть про зйомку — відповім протягом 24 годин.</span></p>
+  </section>
+  <section class="container contact-grid" style="padding-bottom:clamp(80px,10vw,160px)">
+    <form id="lead-form" class="lead-form" novalidate>
+      <div class="form-body">
+        <div class="field-row">
+          <div class="field"><input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e-name"><label for="f-name"><span data-l="en">Your name *</span><span data-l="uk">Ваше ім’я *</span></label><span class="field-err" id="e-name" aria-live="polite"></span></div>
+          <div class="field field--raised"><select id="f-method" name="method"><option value="email">Email</option><option value="telegram">Telegram</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option></select><label for="f-method"><span data-l="en">How should I reply?</span><span data-l="uk">Як вам відповісти?</span></label></div>
+        </div>
+        <div class="field field--raised"><input id="f-contact" name="contact" type="text" autocomplete="email" required aria-describedby="e-contact"><label for="f-contact"><span data-l="en">Your contact *</span><span data-l="uk">Ваш контакт *</span></label><span class="field-err" id="e-contact" aria-live="polite"></span></div>
+        <div class="field-group"><span class="eyebrow"><span data-l="en">Type of retouch</span><span data-l="uk">Тип ретуші</span></span><div class="chips" id="types"></div></div>
+        <div class="field-row">
+          <div class="field"><input id="f-count" name="count" type="number" min="1" max="500" placeholder=" " inputmode="numeric"><label for="f-count"><span data-l="en">Number of photos</span><span data-l="uk">Кількість фото</span></label></div>
+          <div class="field field--raised"><input id="f-deadline" name="deadline" type="date"><label for="f-deadline"><span data-l="en">Desired deadline</span><span data-l="uk">Бажаний строк</span></label></div>
+        </div>
+        <div class="field field--raised"><select id="f-budget" name="budget"><option value="">—</option><option>&lt; $100</option><option>$100–300</option><option>$300–700</option><option>$700+</option></select><label for="f-budget"><span data-l="en">Budget (optional)</span><span data-l="uk">Бюджет (необов’язково)</span></label></div>
+        <div class="field"><input id="f-links" name="links" type="text" placeholder=" " inputmode="url"><label for="f-links"><span data-l="en">Links to photos / references (Google Drive, WeTransfer)</span><span data-l="uk">Посилання на фото / референси (Google Drive, WeTransfer)</span></label></div>
+        <div class="field"><textarea id="f-comment" name="comment" placeholder=" " rows="4"></textarea><label for="f-comment"><span data-l="en">Comment</span><span data-l="uk">Коментар</span></label></div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent"><input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent"><label for="f-consent"><span data-l="en">I agree to the processing of my personal data under the <a class="link" href="privacy.html">privacy policy</a>.</span><span data-l="uk">Я погоджуюся на обробку персональних даних згідно з <a class="link" href="privacy.html">політикою конфіденційності</a>.</span></label><span class="field-err" id="e-consent" aria-live="polite"></span></div>
+        <div class="form-actions">
+          <button class="btn" type="submit" value="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.2 8.6c.2-.5.6-.6 1-.6l.6 1.5-.6.9c.4.9 1.2 1.7 2.2 2.2l.9-.6 1.5.6c0 .4-.1.8-.6 1-1.6.8-5.6-3.1-5-5z"/></svg> <span data-l="en">Send via WhatsApp</span><span data-l="uk">Надіслати у WhatsApp</span></button>
+          <button class="btn btn--ghost" type="submit" value="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> <span data-l="en">Send by email</span><span data-l="uk">Надіслати на email</span></button>
+        </div>
+        <p class="form-note"><span data-l="en">Your request opens in WhatsApp or your email app with everything filled in — just press send. For files, please share a link.</span><span data-l="uk">Заявка відкриється у WhatsApp або поштовій програмі вже заповненою — залишиться натиснути «надіслати». Файли — посиланням.</span></p>
+      </div>
+      <div class="form-success" id="form-success" tabindex="-1" hidden aria-live="polite">
+        <svg class="check" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32"/><path d="M23 37l9 9 17-19"/></svg>
+        <h2 class="h2"><span data-l="en">Thank you!</span><span data-l="uk">Дякую!</span></h2>
+        <p class="lead"><span data-l="en">I’ll reply within 24 hours.</span><span data-l="uk">Відповім протягом 24 годин.</span></p>
+        <p class="muted"><span data-l="en">If the app didn’t open:</span><span data-l="uk">Якщо застосунок не відкрився:</span> <a class="link" id="again-wa" href="https://wa.me/380955796074" target="_blank" rel="noopener">WhatsApp</a> · <a class="link" id="again-mail" href="mailto:retoucher.kotova@gmail.com">Email</a></p>
+      </div>
+    </form>
+    <aside class="contact-aside">
+      <div class="contact-line" data-reveal>
+        <span class="eyebrow">Email</span>
+        <a href="mailto:retoucher.kotova@gmail.com">retoucher.kotova@gmail.com</a>
+        <button class="copy-email" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="idle"><span data-l="en">Copy</span><span data-l="uk">Скопіювати</span></span><span class="done"><span data-l="en">Copied ✓</span><span data-l="uk">Скопійовано ✓</span></span></button>
+      </div>
+      <div class="contact-line" data-reveal style="--d:1">
+        <span class="eyebrow"><span data-l="en">Phone · WhatsApp · Telegram</span><span data-l="uk">Телефон · WhatsApp · Telegram</span></span>
+        <a href="tel:+380955796074">+380 95 579 60 74</a>
+      </div>
+      <div class="contact-line" data-reveal style="--d:2">
+        <span class="eyebrow"><span data-l="en">Messengers</span><span data-l="uk">Месенджери</span></span>
+        <div class="msgr">
+          <a href="https://wa.me/380955796074" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.2 8.6c.2-.5.6-.6 1-.6l.6 1.5-.6.9c.4.9 1.2 1.7 2.2 2.2l.9-.6 1.5.6c0 .4-.1.8-.6 1-1.6.8-5.6-3.1-5-5z"/></svg> WhatsApp</a>
+          <a href="https://t.me/+380955796074" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3.5 16-8.5-6.8M21 4 9 13.2v5.3l3-3"/></svg> Telegram</a>
+          <a href="https://ig.me/m/retoucher_kotova" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></svg> Instagram Direct</a>
+        </div>
+      </div>
+      <div class="contact-line" data-reveal style="--d:3">
+        <span class="eyebrow"><span data-l="en">Time zone</span><span data-l="uk">Часовий пояс</span></span>
+        <span class="big"><span data-l="en">Kyiv, UTC+2</span><span data-l="uk">Київ, UTC+2</span></span>
+        <span class="muted"><span data-l="en">I reply within 24 hours, 7 days a week.</span><span data-l="uk">Відповідаю протягом 24 годин, 7 днів на тиждень.</span></span>
+      </div>
+    </aside>
+  </section>
+</main>
+</body>
+</html>
