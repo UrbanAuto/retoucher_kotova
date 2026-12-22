@@ -12,7 +12,7 @@ document.addEventListener("app:ready", () => {
   const catsT = (w) => w.cats.map((c) => T(catName(c))).join(" · ");
   const year = (w) => w.date.slice(0, 4);
   const img = (w, name = "after", size = "-sm") => `assets/works/${w.slug}/${name}${size}.jpg`;
-  const creditsT = (w, link) => w.credits.filter((c) => c.role !== "course").map((c) =>
+  const creditsT = (w, link) => w.credits.map((c) =>
     `<span class="credit"><span class="muted">${T(S.roles[c.role])}</span> ${link ? `<a class="link" href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener">@${c.handle}</a>` : "@" + c.handle}</span>`).join("");
   const personalT = { en: "Personal project", uk: "Personal project" };
   const fmtDate = (d) => new Date(d).toLocaleDateString(lang() === "uk" ? "uk-UA" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -69,12 +69,6 @@ document.addEventListener("app:ready", () => {
     if (im) im.style.viewTransitionName = "work-hero";
   });
   window.addEventListener("pageshow", () => $$(".card img, .row img").forEach((i) => (i.style.viewTransitionName = "")));
-
-  // «Працювала з»: лише реальні замовлення з S.team, порожній блок приховано
-  function teamBlock() {
-    if (!S.team.length) return $("#team-section").remove();
-    $("#team").innerHTML = S.team.map((c) => `<a href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener" class="team-item"><span class="muted">${T(S.roles[c.role])}</span> @${c.handle}</a>`).join("");
-  }
 
   /* =================== ГОЛОВНА =================== */
   function home() {
@@ -348,7 +342,7 @@ document.addEventListener("app:ready", () => {
             <dl class="svc-dl">
               <div><dt>${T({ en: "Includes", uk: "Що входить" })}</dt><dd>${T(s.includes)}</dd></div>
               <div><dt>${T({ en: "Price per photo", uk: "Ціна за 1 фото" })}</dt><dd class="svc-price" data-price="${s.price}">${priceT(s.price)}</dd></div>
-              <div><dt>${T({ en: "Turnaround", uk: "Строк" })}</dt><dd>${T(s.time)}</dd></div>
+              <div><dt>${T({ en: "Turnaround", uk: "Строк" })}</dt><dd>${T(S.time)}</dd></div>
             </dl>
             <a class="link link--arrow" href="contact.html?type=${s.id}">${T({ en: "Order this service", uk: "Замовити цю послугу" })} ${ICONS.arrow}</a>
           </div>
@@ -358,24 +352,14 @@ document.addEventListener("app:ready", () => {
         <div class="svc-info">
           <span class="svc-num">+</span>
           <h2 class="h2">${T({ en: "Urgent retouch", uk: "Термінова ретуш" })}</h2>
-          <p class="lead">${T({ en: `Any service within ${S.urgent.time.en}.`, uk: `Будь-яка з послуг за ${S.urgent.time.uk}.` })}</p>
-          <p class="svc-urgent-price">+${S.urgent.percent}%</p>
+          <p class="lead">${T({ en: "Any service by the time you need. We agree on the exact deadline together.", uk: "Будь-яка послуга під ваші побажання щодо часу. Точний строк узгоджуємо разом." })}</p>
+          <p class="svc-urgent-price">×${S.urgent.multiplier} <small>${T({ en: "to the price", uk: "до ціни" })}</small></p>
         </div>
       </article>`;
     S.services.forEach((s, i) => {
       const ex = S.works.find((w) => w.slug === s.example);
       window.Compare.mount($(`.svc-cmp[data-i="${i}"]`), { slug: ex.slug, w: ex.w, h: ex.h, small: true, alt: tr(ex.title), demo: i === 0 });
     });
-
-    // пакети
-    $("#packages").innerHTML = S.packages.map((p) => `
-      <div class="pkg${p.recommended ? " pkg--rec" : ""}" data-reveal>
-        ${p.recommended ? `<span class="pkg-badge">${T({ en: "Recommended", uk: "Рекомендуємо" })}</span>` : ""}
-        <h3 class="h3">${T(p.title)}</h3>
-        <p class="pkg-count"><span>${p.photos}${p.plus ? "+" : ""}</span> ${T({ en: "photos", uk: "фото" })}</p>
-        <p class="muted">${p.discount ? T({ en: `−${p.discount}% to the price`, uk: `−${p.discount}% від ціни` }) : T({ en: "Package discount — on request", uk: "Знижка пакета — за запитом" })}</p>
-        <a class="btn ${p.recommended ? "" : "btn--ghost"}" href="contact.html?count=${p.photos}">${T({ en: "Choose", uk: "Обрати" })}</a>
-      </div>`).join("");
 
     // процес
     $("#process").innerHTML = S.process.map((p, i) => `
@@ -406,17 +390,16 @@ document.addEventListener("app:ready", () => {
       const s = S.services.find((x) => x.id === f.service.value);
       const n = Math.max(1, Math.min(500, parseInt(f.count.value, 10) || 1));
       const urgent = f.urgent.checked;
-      const pkg = [...S.packages].reverse().find((p) => n >= p.photos && p.discount);
       const out = $("#calc-total");
       const note = $("#calc-note");
       if (s.price == null || S.rates[currency] == null) {
         out.innerHTML = T({ en: "On request", uk: "За запитом" });
         note.innerHTML = T({ en: "Send the details and I'll reply with the exact price within 24 hours.", uk: "Надішліть деталі — назву точну ціну протягом 24 годин." });
       } else {
-        let total = s.price * n * (urgent ? 1 + S.urgent.percent / 100 : 1);
-        if (pkg) total *= 1 - pkg.discount / 100;
-        out.textContent = money(total);
-        note.innerHTML = pkg ? T({ en: `Includes “${pkg.title.en}” package discount −${pkg.discount}%`, uk: `Враховано знижку пакета «${pkg.title.uk}» −${pkg.discount}%` }) : T({ en: "Approximate total", uk: "Орієнтовна сума" });
+        out.textContent = money(s.price * n * (urgent ? S.urgent.multiplier : 1));
+        note.innerHTML = urgent
+          ? T({ en: `Approximate total, urgent rate ×${S.urgent.multiplier} included`, uk: `Орієнтовна сума з терміновістю ×${S.urgent.multiplier}` })
+          : T({ en: "Approximate total. I confirm the exact price after seeing the photos", uk: "Орієнтовна сума. Точну ціну назву, коли побачу фото" });
       }
       $("#calc-send").href = `contact.html?type=${s.id}&count=${n}${urgent ? "&urgent=1" : ""}`;
       $$(".svc-price").forEach((el) => (el.innerHTML = priceT(el.dataset.price === "null" ? null : +el.dataset.price)));
@@ -424,13 +407,7 @@ document.addEventListener("app:ready", () => {
     f.addEventListener("input", update);
     f.addEventListener("submit", (e) => e.preventDefault());
     document.addEventListener("langchange", () => { f.service.innerHTML = S.services.map((s) => `<option value="${s.id}">${tr(s.title)}</option>`).join(""); update(); });
-    $("#revisions").textContent = S.revisions;
     update();
-  }
-
-  /* =================== ПРО МЕНЕ =================== */
-  function about() {
-    teamBlock();
   }
 
   /* =================== ВІДГУКИ =================== */
@@ -500,7 +477,7 @@ document.addEventListener("app:ready", () => {
     const type = params.get("type");
     if (type) $$("input[name=types]", f).forEach((c) => (c.checked = c.value === type || (type === "color" && c.value === "color")));
     if (params.get("count")) f.count.value = params.get("count");
-    if (params.get("urgent")) f.comment.value = lang() === "uk" ? "Потрібна термінова ретуш (24 год)." : "I need urgent retouch (24h).";
+    if (params.get("urgent")) f.comment.value = lang() === "uk" ? "Потрібна термінова ретуш. Бажаний час: " : "I need urgent retouching. Preferred time: ";
     f.deadline.min = new Date().toISOString().slice(0, 10);
 
     // плейсхолдер поля контакту залежить від способу зв'язку
@@ -586,6 +563,6 @@ document.addEventListener("app:ready", () => {
     }));
   }
 
-  const pages = { home, portfolio, case: caseStudy, services, about, reviews: reviewsPage, faq, contact };
+  const pages = { home, portfolio, case: caseStudy, services, reviews: reviewsPage, faq, contact };
   if (pages[page]) pages[page]();
 });

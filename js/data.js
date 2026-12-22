@@ -34,7 +34,6 @@ window.SITE = {
     mua: { en: "Makeup", uk: "Візажист" },
     hair: { en: "Hair", uk: "Зачіска" },
     model: { en: "Model", uk: "Модель" },
-    course: { en: "Course", uk: "Курс" },
     stylist: { en: "Stylist", uk: "Стиліст" },
     brand: { en: "Brand", uk: "Бренд" }
   },
@@ -162,8 +161,7 @@ window.SITE = {
       credits: [
         { role: "photo", handle: "photography.retouch" },
         { role: "mua", handle: "tw_muah" },
-        { role: "model", handle: "arinetsss" },
-        { role: "course", handle: "zubrich_photo" }
+        { role: "model", handle: "arinetsss" }
       ],
       pairs: [{ after: "after", before: "before" }],
       summary: {
@@ -277,7 +275,7 @@ window.SITE = {
       date: "2026-12-15",
       personal: true,
       w: 1134, h: 1700,
-      credits: [{ role: "course", handle: "zubrich_photo" }],
+      credits: [],
       pairs: [{ after: "after", before: "before" }],
       summary: {
         en: "Colour experiment: a neutral studio shot reimagined with an icy blue palette and motion.",
@@ -303,37 +301,34 @@ window.SITE = {
       id: "color", example: "arina-fashion-color", home: true,
       title: { en: "Color correction only", uk: "Лише кольорокорекція" },
       card: { en: "Color", uk: "Колір" },
-      short: { en: "Clean skin tones, balanced light and the right mood for your frame.", uk: "Чисті відтінки шкіри, збалансоване світло й потрібний настрій кадру." },
-      includes: { en: "Skin tones, white balance, contrast, overall color mood", uk: "Відтінки шкіри, баланс білого, контраст, загальний настрій кольору" },
-      price: 20, time: { en: "1–2 days", uk: "1–2 дні" }
+      short: { en: "Basic color correction: clean color and balanced light, no retouching.", uk: "Базова кольорокорекція: чистий колір і збалансоване світло, без ретуші." },
+      includes: { en: "Basic color correction. Retouching is not included", uk: "Базова кольорокорекція. Ретуш не входить" },
+      price: 20
     },
     {
       id: "basic", example: "ekaterina-natural-skin", home: true,
       title: { en: "Basic skin retouching", uk: "Базова ретуш шкіри" },
       card: { en: "Basic skin", uk: "Базова ретуш" },
-      short: { en: "A delicate clean-up that keeps the person recognisable.", uk: "Делікатна чистка, після якої людину легко впізнати." },
-      includes: { en: "Delicate skin cleanup with natural texture, no “plastic” effect", uk: "Делікатна чистка шкіри з живою текстурою, без «пластику»" },
-      price: 25, time: { en: "1–2 days", uk: "1–2 дні" }
+      short: { en: "Standard retouching: I remove the large, noticeable flaws and keep the skin alive.", uk: "Звичайна ретуш: прибираю великі, помітні недоліки й зберігаю живу шкіру." },
+      includes: { en: "Removal of major flaws. Color correction is not included", uk: "Усунення значних недоліків. Кольорокорекція не входить" },
+      price: 25
     },
     {
       id: "beauty", example: "citrus-makeup", home: true,
       title: { en: "Detailed beauty retouching with color correction", uk: "Детальна beauty-ретуш з кольорокорекцією" },
       card: { en: "Beauty retouch", uk: "Beauty-ретуш" },
-      short: { en: "Glass skin that still has pores. Eyes, brows, lips and hair — polished, never plastic.", uk: "«Скляна» шкіра, на якій лишаються пори. Очі, брови, губи й волосся — доглянуті, але не пластикові." },
-      includes: { en: "Skin with texture, dodge & burn, eyes, brows, lips, hair, color correction", uk: "Шкіра з текстурою, dodge & burn, очі, брови, губи, волосся, кольорокорекція" },
-      price: 35, time: { en: "1–3 days", uk: "1–3 дні" }
+      short: { en: "Full skin retouching, from major flaws to the smallest details, with harmonious tones and color.", uk: "Повна ретуш шкіри, від значних недоліків до найменших деталей, з гармонійними тонами й кольором." },
+      includes: { en: "Major and minor skin flaws, evening out tones for harmony, hair work if needed, color correction", uk: "Значні й незначні недоліки шкіри, вирівнювання тонів для гармонійності, робота з волоссям за необхідності, кольорокорекція" },
+      price: 35
     }
   ],
 
-  urgent: { percent: 50, time: { en: "24 hours", uk: "24 год" } },
+  // строк однаковий для всіх послуг: індивідуально
+  time: { en: "Individually, depending on the number of photos and the complexity of the work", uk: "Індивідуально, залежно від кількості фото і складності роботи" },
 
-  packages: [
-    { id: "start", photos: 5, discount: 5, title: { en: "Start", uk: "Старт" } },
-    { id: "portfolio", photos: 15, discount: 10, recommended: true, title: { en: "Portfolio", uk: "Портфоліо" } },
-    { id: "brand", photos: 30, plus: true, discount: 15, title: { en: "Brand", uk: "Бренд" } }
-  ],
+  // термінова ретуш: у скільки разів зростає ціна
+  urgent: { multiplier: 2 },
 
-  revisions: 2,
   prepayment: 50,
 
   process: [
@@ -341,7 +336,7 @@ window.SITE = {
     { en: ["Brief", "References, number of photos, price and deadline."], uk: ["Обговорення", "Референси, кількість фото, ціна і строк."] },
     { en: ["Prepayment & files", "50% prepayment and file transfer."], uk: ["Передоплата і файли", "Передоплата 50% і передача файлів."] },
     { en: ["Retouch & preview", "I retouch and show you the result."], uk: ["Ретуш і показ", "Ретушую і показую результат."] },
-    { en: ["Final files", "Revisions, final payment, full-quality files."], uk: ["Фінальні файли", "Правки, оплата решти, файли у високій якості."] }
+    { en: ["Final files", "Minor revisions, final payment, full-quality files."], uk: ["Фінальні файли", "Незначні правки, оплата решти, файли у високій якості."] }
   ],
 
   /* ---------------- FAQ (чернетка, перевірте відповіді) ---------------- */
@@ -349,11 +344,11 @@ window.SITE = {
     { q: { en: "How much does retouching cost and what affects the price?", uk: "Скільки коштує ретуш і від чого залежить ціна?" },
       a: { en: "Color correction starts from $20 per photo, basic skin retouching from $25, detailed beauty retouching with color correction from $35. The final price depends on the complexity, the number of photos and the deadline. Send me a few frames and I'll give you an exact quote the same day.", uk: "Кольорокорекція — від $20 за фото, базова ретуш шкіри — від $25, детальна beauty-ретуш з кольорокорекцією — від $35. Остаточна ціна залежить від складності, кількості фото і строку. Надішліть кілька кадрів — назву точну вартість того ж дня." } },
     { q: { en: "How fast do you work?", uk: "Як швидко ви робите роботу?" },
-      a: { en: "Usually 1–3 days per photo depending on the service. Urgent retouch within 24 hours is +50%.", uk: "Зазвичай 1–3 дні на фото залежно від послуги. Термінова ретуш за 24 години — +50%." } },
+      a: { en: "The deadline is set individually: first I look at the number of photos and the complexity of the work. If it is urgent, I adjust to the time you need; urgent retouching costs double (×2).", uk: "Строк визначаємо індивідуально: спершу я оцінюю кількість фото і складність роботи. Якщо потрібно терміново, підлаштуюся під ваш час; термінова ретуш коштує вдвічі дорожче (×2)." } },
     { q: { en: "What format should I send files in?", uk: "У якому форматі надсилати файли?" },
       a: { en: "RAW or TIFF/JPEG in maximum quality, plus references and wishes. Google Drive or WeTransfer links work best.", uk: "RAW або TIFF/JPEG максимальної якості, а також референси й побажання. Найзручніше — посилання на Google Drive або WeTransfer." } },
-    { q: { en: "How many revisions are included?", uk: "Скільки правок входить у вартість?" },
-      a: { en: "Two rounds of revisions are included in the price.", uk: "У вартість входять два раунди правок." } },
+    { q: { en: "Are revisions included in the price?", uk: "Чи входять правки у вартість?" },
+      a: { en: "Minor revisions are included in the price. If the overall retouching concept we agreed on at the start changes, the work is done again from scratch. That is a new scope of work, so the total price doubles (×2).", uk: "Незначні правки входять у вартість. Якщо ж змінюється загальна концепція ретуші, яку ми погодили на початку співпраці, робота виконується заново, з чистого аркуша. Це вже новий обсяг роботи, тому загальна вартість подвоюється (×2)." } },
     { q: { en: "Do you work with international clients? How do I pay?", uk: "Чи працюєте з іноземними клієнтами і як оплатити?" },
       a: { en: "Yes, I take orders from any country. We agree on a convenient payment method before the start.", uk: "Так, беру замовлення з будь-якої країни. Зручний спосіб оплати узгоджуємо перед стартом." } },
     { q: { en: "Can you do a test photo?", uk: "Чи можна зробити тестове фото?" },
@@ -363,12 +358,6 @@ window.SITE = {
     { q: { en: "Do you keep skin texture?", uk: "Чи зберігаєте ви текстуру шкіри?" },
       a: { en: "Always. My approach is to keep skin alive: pores, freckles and character stay — only distractions go.", uk: "Завжди. Мій підхід — зберегти живу шкіру: пори, веснянки й характер лишаються, зникає лише те, що відволікає." } }
   ],
-
-  /* ---------------- «ПРАЦЮВАЛА З» ----------------
-     Лише ті, з ким були реальні замовлення. Поки список порожній, блок
-     приховано на сторінці «Про мене»:
-     { role: "photo", handle: "nickname" }                               */
-  team: [],
 
   /* ---------------- ВІДГУКИ ----------------
      Додавайте лише реальні відгуки зі згоди авторів:
