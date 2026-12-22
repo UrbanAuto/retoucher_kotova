@@ -57,8 +57,7 @@ window.SITE = {
       w: 1134, h: 1512,
       credits: [{ role: "model", handle: "neeiaiesh" }],
       pairs: [
-        { after: "after", before: "before" },
-        { after: "after-2", before: "before-2", w: 1134, h: 1700 }
+        { after: "after", before: "before" }
       ],
       summary: {
         en: "Editorial beauty under hard cobalt light: clean skin with real texture and a bold red lip.",
@@ -201,6 +200,28 @@ window.SITE = {
         { x: 38, y: 31, label: { en: "Eyes", uk: "Очі" } },
         { x: 30, y: 50, label: { en: "Smile", uk: "Усмішка" } },
         { x: 40, y: 44, label: { en: "Skin", uk: "Шкіра" } }
+      ]
+    },
+    {
+      slug: "blue-light-glasses",
+      title: { en: "Blue Hour II", uk: "Синя година II" },
+      cats: ["beauty"],
+      date: "2026-12-17",
+      w: 1134, h: 1700,
+      credits: [{ role: "model", handle: "neeiaiesh" }],
+      pairs: [{ after: "after", before: "before" }],
+      summary: {
+        en: "A strip of light across the face: clean skin with freckles, a deep red lip and saturated cobalt shadows.",
+        uk: "Смуга світла на обличчі: чиста шкіра з веснянками, глибокі червоні губи й насичені кобальтові тіні."
+      },
+      done: {
+        en: ["Skin cleanup with preserved texture", "Red lip recolour", "Eyes and glasses reflections", "Cobalt color correction"],
+        uk: ["Чистка шкіри зі збереженням текстури", "Перефарбування губ у червоний", "Очі й відблиски окулярів", "Кобальтова кольорокорекція"]
+      },
+      details: [
+        { x: 42, y: 54, label: { en: "Eyes", uk: "Очі" } },
+        { x: 58, y: 80, label: { en: "Lips", uk: "Губи" } },
+        { x: 34, y: 70, label: { en: "Skin", uk: "Шкіра" } }
       ]
     },
     {

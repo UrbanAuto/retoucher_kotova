@@ -309,6 +309,15 @@ html.pl::before { content: ""; position: fixed; inset: 0; z-index: 9998; backgro
 .card:hover .card-title { transform: translateX(6px); }
 .card-year { font-size: 12px; color: var(--muted); letter-spacing: .08em; white-space: nowrap; }
 @media (hover: none) { .card-over { display: none; } }
+/* картка зі слайдером До/Після (портфоліо) */
+.card-slider { background: var(--bg-2); }
+.card-slider .cmp { width: 100%; }
+.card-slider .cmp-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.card--cmp .card-info { color: inherit; }
+.card-open { display: inline-flex; align-items: center; gap: .4em; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.card-open svg { width: 16px; height: 16px; transition: transform .5s var(--ease); }
+.card-info:hover .card-open svg { transform: translateX(4px); }
+.card-line { align-items: center; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; margin-top: 6px; }
 
 .feat-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 36px); row-gap: clamp(56px, 8vw, 120px); }
 .feat-grid .card:nth-child(1) { grid-column: 1 / span 5; }

@@ -35,10 +35,36 @@ document.addEventListener("app:ready", () => {
       </a>`;
   }
 
+  // картка зі слайдером До/Після просто в сітці: фото порівнюють, назва веде в кейс
+  function sliderCard(w, i) {
+    return `
+      <article class="card card--cmp" data-cats="${w.cats.join(" ")}" data-slug="${w.slug}">
+        <div class="card-slider" data-reveal style="aspect-ratio:${w.w}/${w.h}"><div class="card-cmp"></div></div>
+        <a class="card-info" href="case.html?w=${w.slug}">
+          <span class="card-num">${String(i + 1).padStart(2, "0")}</span>
+          <h3 class="card-title">${T(w.title)}</h3>
+          <span class="card-open">${T({ en: "Case", uk: "Кейс" })} ${ICONS.arrow}</span>
+        </a>
+        ${w.personal || creditsT(w, false) ? `<p class="card-line">${w.personal ? `<span class="tag">${T(personalT)}</span>` : ""}${creditsT(w, true)}</p>` : ""}
+      </article>`;
+  }
+  // слайдери вантажаться, лише коли картка наближається до екрана
+  function mountSliders(root) {
+    let first = true;
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const w = S.works.find((x) => x.slug === en.target.dataset.slug);
+      window.Compare.mount($(".card-cmp", en.target), { slug: w.slug, w: w.w, h: w.h, small: true, zoom: false, demo: first, alt: tr(w.title), ...w.pairs[0] });
+      first = false;
+    }), { rootMargin: "500px 0px" });
+    $$(".card--cmp", root).forEach((c) => io.observe(c));
+  }
+
   // перед переходом у кейс: фото картки «перетікає» у фото кейсу (View Transitions)
   document.addEventListener("click", (e) => {
     const c = e.target.closest(".card, .row");
-    if (!c) return;
+    if (!c || !e.target.closest("a")) return;
     const im = c.querySelector("img");
     if (im) im.style.viewTransitionName = "work-hero";
   });
@@ -143,7 +169,8 @@ document.addEventListener("app:ready", () => {
     const tabs = $("#filters");
     const cats = [{ id: "all", en: "All", uk: "Усі" }, ...S.categories];
     tabs.innerHTML = cats.map((c) => `<button type="button" class="tab${c.id === cat ? " is-active" : ""}" data-cat="${c.id}" aria-pressed="${c.id === cat}">${T(c)}<sup>${c.id === "all" ? S.works.length : S.works.filter((w) => w.cats.includes(c.id)).length}</sup></button>`).join("");
-    grid.innerHTML = S.works.map(card).join("");
+    grid.innerHTML = S.works.map(sliderCard).join("");
+    mountSliders(grid);
     list.innerHTML = S.works.map((w, i) => `
       <a class="row" href="case.html?w=${w.slug}" data-cats="${w.cats.join(" ")}" data-img="${img(w)}">
         <span class="row-num">${String(i + 1).padStart(2, "0")}</span>
