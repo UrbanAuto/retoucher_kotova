@@ -7,7 +7,7 @@
    ===================================================================== */
 
 window.SITE = {
-  name: "RETOUCHER | KOTOVA",
+  name: "RETOUCHER_KOTOVA",
   person: "Anna Kotova",
   url: "https://urbanauto.github.io/retoucher_kotova/",
 
@@ -346,7 +346,7 @@ window.SITE = {
 
   /* ---------------- «ПРАЦЮВАЛА З» ----------------
      Лише ті, з ким були реальні замовлення. Поки список порожній, блок
-     приховано на головній і на сторінці «Про мене»:
+     приховано на сторінці «Про мене»:
      { role: "photo", handle: "nickname" }                               */
   team: [],
 

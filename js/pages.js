@@ -126,8 +126,6 @@ document.addEventListener("app:ready", () => {
     if (S.reviews.length) reviewsSlider(rv.querySelector(".reviews"));
     else rv.remove();
 
-    teamBlock();
-
     // стрічка Instagram
     $("#insta-grid").innerHTML = S.works.filter((w) => w.post).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map((w) => `
       <a class="insta-item" href="https://www.instagram.com/p/${w.post}/" target="_blank" rel="noopener" data-cursor="open">
@@ -229,8 +227,8 @@ document.addEventListener("app:ready", () => {
     const w = S.works[idx];
     const prevW = S.works[(idx - 1 + S.works.length) % S.works.length];
     const nextW = S.works[(idx + 1) % S.works.length];
-    document.body.dataset.titleEn = `${w.title.en} — Retouch case | RETOUCHER | KOTOVA`;
-    document.body.dataset.titleUk = `${w.title.uk} — кейс ретуші | RETOUCHER | KOTOVA`;
+    document.body.dataset.titleEn = `${w.title.en} — Retouch case | RETOUCHER_KOTOVA`;
+    document.body.dataset.titleUk = `${w.title.uk} — кейс ретуші | RETOUCHER_KOTOVA`;
     document.title = document.body.dataset[lang() === "uk" ? "titleUk" : "titleEn"];
 
     const gallery = [...w.pairs.map((p) => ({ file: p.after, w: p.w || w.w, h: p.h || w.h })), ...(w.extra || [])];

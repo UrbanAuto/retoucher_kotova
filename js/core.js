@@ -81,7 +81,7 @@
     { k: "telegram", href: C.telegram, t: "Telegram" },
     { k: "whatsapp", href: C.whatsapp, t: "WhatsApp" }
   ];
-  const logo = `RETOUCHER<span class="logo-bar">|</span>KOTOVA`;
+  const logo = `RETOUCHER<span class="logo-bar">_</span>KOTOVA`;
 
   function buildLayout() {
     const page = document.body.dataset.page;
@@ -91,7 +91,7 @@
       <a class="skip-link" href="#main">${T({ en: "Skip to content", uk: "Перейти до змісту" })}</a>
       <div class="scroll-progress" aria-hidden="true"><span></span></div>
       <header class="hdr">
-        <a class="logo" href="index.html" aria-label="RETOUCHER | KOTOVA">${logo}</a>
+        <a class="logo" href="index.html" aria-label="RETOUCHER_KOTOVA">${logo}</a>
         <nav class="nav" aria-label="Main">${navLinks}</nav>
         <div class="hdr-tools">
           <button class="lang-btn" type="button"><span class="lang-uk">UA</span><span class="lang-sep">/</span><span class="lang-en">EN</span></button>
