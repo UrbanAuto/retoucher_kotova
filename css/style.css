@@ -745,4 +745,17 @@ html.menu-open body .hdr.hdr { color: var(--ink); }
 @media (max-width: 560px) {
   .cmp-mode { padding: 10px 7px; letter-spacing: .08em; font-size: 10px; }
   .cmp-tools { gap: 4px; }
+  /* довгі слова в заголовках і футер уміщуються й на вузьких екранах */
+  .page-hero .display, .case-head .display { font-size: min(3.4rem, 13.6vw); }
+  .ftr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 20px; }
+  .ftr-col:last-child { grid-column: 1 / -1; }
+  .btn { line-height: 1.35; }
+}
+@media (max-width: 640px) { .logo.logo--big { font-size: 2rem; letter-spacing: .02em; } }
+/* щільніша шапка на вузьких телефонах, щоб кнопка меню не виходила за край */
+@media (max-width: 420px) {
+  .hdr { gap: 8px; }
+  .hdr-tools { gap: 0; margin-left: auto; }
+  .lang-btn { padding-inline: 4px; }
+  .burger { margin-right: -11px; }
 }

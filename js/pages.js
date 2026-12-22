@@ -398,8 +398,8 @@ document.addEventListener("app:ready", () => {
       } else {
         out.textContent = money(s.price * n * (urgent ? S.urgent.multiplier : 1));
         note.innerHTML = urgent
-          ? T({ en: `Approximate total, urgent rate ×${S.urgent.multiplier} included`, uk: `Орієнтовна сума з терміновістю ×${S.urgent.multiplier}` })
-          : T({ en: "Approximate total. I confirm the exact price after seeing the photos", uk: "Орієнтовна сума. Точну ціну назву, коли побачу фото" });
+          ? T({ en: `Urgent rate ×${S.urgent.multiplier} included. I confirm the exact price after seeing the photos`, uk: `Враховано терміновість ×${S.urgent.multiplier}. Точну ціну назву, коли побачу фото` })
+          : T({ en: "I confirm the exact price after seeing the photos", uk: "Точну ціну назву, коли побачу фото" });
       }
       $("#calc-send").href = `contact.html?type=${s.id}&count=${n}${urgent ? "&urgent=1" : ""}`;
       $$(".svc-price").forEach((el) => (el.innerHTML = priceT(el.dataset.price === "null" ? null : +el.dataset.price)));
