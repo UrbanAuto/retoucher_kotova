@@ -26,8 +26,7 @@ window.SITE = {
 
   categories: [
     { id: "beauty", en: "Beauty", uk: "Beauty" },
-    { id: "fashion", en: "Fashion", uk: "Fashion" },
-    { id: "color", en: "Color grading", uk: "Кольорокорекція" }
+    { id: "fashion", en: "Fashion", uk: "Fashion" }
   ],
 
   roles: {
@@ -52,7 +51,7 @@ window.SITE = {
       slug: "blue-light-portrait",
       post: "DhENzh2JR12", // допис в Instagram
       title: { en: "Blue Hour", uk: "Синя година" },
-      cats: ["beauty", "color"],
+      cats: ["beauty"],
       date: "2026-12-17",
       featured: true,
       w: 1134, h: 1512,
@@ -79,7 +78,7 @@ window.SITE = {
       slug: "citrus-makeup",
       post: "DhQ3GfvlVyO", // допис в Instagram
       title: { en: "Citrus", uk: "Цитрус" },
-      cats: ["beauty", "color"],
+      cats: ["beauty"],
       date: "2026-12-22",
       featured: true,
       w: 1080, h: 1620,
@@ -156,7 +155,7 @@ window.SITE = {
       slug: "arina-fashion-color",
       post: "DhFnLMvlYvm", // допис в Instagram
       title: { en: "Bronze", uk: "Бронза" },
-      cats: ["fashion", "color"],
+      cats: ["fashion"],
       date: "2026-12-18",
       featured: true,
       personal: true,
@@ -232,7 +231,7 @@ window.SITE = {
       slug: "studio-shadow-fashion",
       post: "DhBHdMOCOVi", // допис в Instagram
       title: { en: "Studio Shadows", uk: "Студійні тіні" },
-      cats: ["fashion", "color"],
+      cats: ["fashion"],
       date: "2026-12-16",
       w: 1201, h: 1800,
       credits: [
@@ -253,7 +252,7 @@ window.SITE = {
       slug: "blue-motion-grading",
       post: "Dg-z1bLiM6u", // допис в Instagram
       title: { en: "Blue Motion", uk: "Синій рух" },
-      cats: ["color", "fashion"],
+      cats: ["fashion"],
       date: "2026-12-15",
       personal: true,
       w: 1134, h: 1700,

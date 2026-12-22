@@ -139,7 +139,7 @@ document.addEventListener("app:ready", () => {
     const grid = $("#works-grid"), list = $("#works-list");
     const PAGE = 12;
     let shown = PAGE;
-    const cat = params.get("cat") || "all";
+    const cat = S.categories.some((c) => c.id === params.get("cat")) ? params.get("cat") : "all";
     const tabs = $("#filters");
     const cats = [{ id: "all", en: "All", uk: "Усі" }, ...S.categories];
     tabs.innerHTML = cats.map((c) => `<button type="button" class="tab${c.id === cat ? " is-active" : ""}" data-cat="${c.id}" aria-pressed="${c.id === cat}">${T(c)}<sup>${c.id === "all" ? S.works.length : S.works.filter((w) => w.cats.includes(c.id)).length}</sup></button>`).join("");
@@ -270,7 +270,7 @@ document.addEventListener("app:ready", () => {
       </section>
       <section class="container case-cta" data-reveal>
         <h2 class="h1">${T({ en: "Want the same for your shoot?", uk: "Хочете так само для своєї зйомки?" })}</h2>
-        <a class="btn btn--lg" href="contact.html?type=${w.cats[0] === "color" ? "color" : "beauty"}" data-magnetic>${T({ en: "I want the same", uk: "Хочу так само" })}</a>
+        <a class="btn btn--lg" href="contact.html?type=beauty" data-magnetic>${T({ en: "I want the same", uk: "Хочу так само" })}</a>
       </section>
       <nav class="case-nav container" aria-label="Projects">
         <a class="case-nav-item" href="case.html?w=${prevW.slug}" data-cursor="view"><span class="eyebrow">${ICONS.left} ${T({ en: "Previous", uk: "Попередній" })}</span><span class="h3">${T(prevW.title)}</span><img src="${img(prevW)}" alt="" loading="lazy"></a>
