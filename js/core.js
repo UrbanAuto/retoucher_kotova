@@ -121,7 +121,7 @@
         <div class="ftr-grid">
           <div class="ftr-brand">
             <a class="logo logo--big" href="index.html">${logo}</a>
-            <p class="eyebrow">${T({ en: "Based in Ukraine · Working worldwide", uk: "Based in Ukraine · Working worldwide" })}</p>
+            <p class="eyebrow">${T({ en: "Based in Ukraine · Open to projects worldwide", uk: "Based in Ukraine · Open to projects worldwide" })}</p>
           </div>
           <nav class="ftr-col" aria-label="Footer">
             <p class="eyebrow">${T({ en: "Menu", uk: "Меню" })}</p>

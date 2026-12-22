@@ -44,6 +44,12 @@ document.addEventListener("app:ready", () => {
   });
   window.addEventListener("pageshow", () => $$(".card img, .row img").forEach((i) => (i.style.viewTransitionName = "")));
 
+  // «Працювала з»: лише реальні замовлення з S.team, порожній блок приховано
+  function teamBlock() {
+    if (!S.team.length) return $("#team-section").remove();
+    $("#team").innerHTML = S.team.map((c) => `<a href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener" class="team-item"><span class="muted">${T(S.roles[c.role])}</span> @${c.handle}</a>`).join("");
+  }
+
   /* =================== ГОЛОВНА =================== */
   function home() {
     // hero: лінза з версією «До» + легкий паралакс за мишею
@@ -103,7 +109,7 @@ document.addEventListener("app:ready", () => {
         <a class="svc-card" href="services.html#${s.id}" data-reveal style="--d:${i}">
           <div class="svc-card-bg" aria-hidden="true"><img src="${img(ex)}" alt="" loading="lazy"></div>
           <span class="svc-card-num">0${i + 1}</span>
-          <h3 class="svc-card-title">${T({ en: s.id === "beauty" ? "Beauty" : s.id === "fashion" ? "Fashion" : "Commercial", uk: s.id === "beauty" ? "Beauty" : s.id === "fashion" ? "Fashion" : "Commercial" })}</h3>
+          <h3 class="svc-card-title">${T(s.card)}</h3>
           <p class="svc-card-text">${T(s.short)}</p>
           <div class="svc-card-foot"><span class="svc-card-price">${priceT(s.price)}</span><span class="link link--arrow">${T({ en: "Details", uk: "Детальніше" })} ${ICONS.arrow}</span></div>
         </a>`;
@@ -120,12 +126,10 @@ document.addEventListener("app:ready", () => {
     if (S.reviews.length) reviewsSlider(rv.querySelector(".reviews"));
     else rv.remove();
 
-    // з ким працювала (кредити з робіт)
-    const team = [...new Map(S.works.flatMap((w) => w.credits).filter((c) => c.role !== "course").map((c) => [c.handle, c])).values()];
-    $("#team").innerHTML = team.map((c) => `<a href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener" class="team-item"><span class="muted">${T(S.roles[c.role])}</span> @${c.handle}</a>`).join("");
+    teamBlock();
 
     // стрічка Instagram
-    $("#insta-grid").innerHTML = S.works.filter((w) => w.post).slice(0, 8).map((w) => `
+    $("#insta-grid").innerHTML = S.works.filter((w) => w.post).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map((w) => `
       <a class="insta-item" href="https://www.instagram.com/p/${w.post}/" target="_blank" rel="noopener" data-cursor="open">
         <img src="${img(w)}" alt="${tr(w.title)} — Instagram" loading="lazy">
         <span class="insta-icon">${ICONS.instagram}</span>
@@ -229,7 +233,7 @@ document.addEventListener("app:ready", () => {
     document.body.dataset.titleUk = `${w.title.uk} — кейс ретуші | RETOUCHER | KOTOVA`;
     document.title = document.body.dataset[lang() === "uk" ? "titleUk" : "titleEn"];
 
-    const gallery = [...w.pairs.map((p) => p.after), ...(w.extra || [])];
+    const gallery = [...w.pairs.map((p) => ({ file: p.after, w: p.w || w.w, h: p.h || w.h })), ...(w.extra || [])];
     root.innerHTML = `
       <section class="case-hero container">
         <nav class="crumbs" aria-label="Breadcrumbs"><a class="link" href="index.html">${T({ en: "Home", uk: "Головна" })}</a><span>/</span><a class="link" href="portfolio.html">${T({ en: "Portfolio", uk: "Портфоліо" })}</a><span>/</span><span aria-current="page">${T(w.title)}</span></nav>
@@ -264,11 +268,11 @@ document.addEventListener("app:ready", () => {
       </section>` : ""}
       <section class="container section-sm">
         <div class="section-head"><h2 class="h2" data-split>${T({ en: "Gallery", uk: "Галерея" })}</h2></div>
-        <div class="gallery">${gallery.map((g, i) => `<button type="button" class="gallery-item img-reveal" data-i="${i}" data-cursor="view" style="aspect-ratio:${w.w}/${w.h}"><img src="assets/works/${w.slug}/${g}-sm.jpg" alt="${tr(w.title)} ${i + 1}" loading="lazy"></button>`).join("")}</div>
+        <div class="gallery">${gallery.map((g, i) => `<button type="button" class="gallery-item img-reveal" data-i="${i}" data-cursor="view" style="aspect-ratio:${g.w}/${g.h}"><img src="assets/works/${w.slug}/${g.file}-sm.jpg" alt="${tr(w.title)} ${i + 1}" loading="lazy"></button>`).join("")}</div>
       </section>
       <section class="container case-cta" data-reveal>
         <h2 class="h1">${T({ en: "Want the same for your shoot?", uk: "Хочете так само для своєї зйомки?" })}</h2>
-        <a class="btn btn--lg" href="contact.html?type=${w.cats[0]}" data-magnetic>${T({ en: "I want the same", uk: "Хочу так само" })}</a>
+        <a class="btn btn--lg" href="contact.html?type=${w.cats[0] === "color" ? "color" : "beauty"}" data-magnetic>${T({ en: "I want the same", uk: "Хочу так само" })}</a>
       </section>
       <nav class="case-nav container" aria-label="Projects">
         <a class="case-nav-item" href="case.html?w=${prevW.slug}" data-cursor="view"><span class="eyebrow">${ICONS.left} ${T({ en: "Previous", uk: "Попередній" })}</span><span class="h3">${T(prevW.title)}</span><img src="${img(prevW)}" alt="" loading="lazy"></a>
@@ -279,7 +283,7 @@ document.addEventListener("app:ready", () => {
     if (w.pairs[1]) window.Compare.mount($("#case-compare-2"), { slug: w.slug, w: w.w, h: w.h, alt: tr(w.title), toolbar: true, ...w.pairs[1] });
     (w.details || []).forEach((d, i) => window.Compare.mount($(`.detail-cmp[data-i="${i}"]`), { slug: w.slug, w: w.w, h: w.h, focus: d, scale: "native", zoom: false, demo: false, alt: tr(w.title), ...w.pairs[0] }));
 
-    const items = gallery.map((g, i) => ({ src: `assets/works/${w.slug}/${g}.jpg`, alt: `${tr(w.title)} ${i + 1}`, caption: `${T(w.title)} · ${creditsT(w, false)}` }));
+    const items = gallery.map((g, i) => ({ src: `assets/works/${w.slug}/${g.file}.jpg`, alt: `${tr(w.title)} ${i + 1}`, caption: `${T(w.title)} · ${creditsT(w, false)}` }));
     $$(".gallery-item").forEach((b) => b.addEventListener("click", () => Lightbox.open(items, +b.dataset.i, b.querySelector("img"))));
     document.addEventListener("langchange", () => { $(".case-date").textContent = fmtDate(w.date); });
 
@@ -401,8 +405,7 @@ document.addEventListener("app:ready", () => {
 
   /* =================== ПРО МЕНЕ =================== */
   function about() {
-    const team = [...new Map(S.works.flatMap((w) => w.credits).filter((c) => c.role !== "course").map((c) => [c.handle, c])).values()];
-    $("#team").innerHTML = team.map((c) => `<a href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener" class="team-item"><span class="muted">${T(S.roles[c.role])}</span> @${c.handle}</a>`).join("");
+    teamBlock();
   }
 
   /* =================== ВІДГУКИ =================== */

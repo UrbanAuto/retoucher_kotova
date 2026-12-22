@@ -34,8 +34,8 @@ fonts/            шрифти Cormorant Garamond та Inter (woff2)
 2. Покладіть туди `after.jpg` і `before.jpg` (однаковий розмір і кадрування, sRGB, до 2400 px).
 3. Зробіть зменшені копії (в Терміналі Mac, з папки роботи):
    ```
-   sips -Z 720 -s formatOptions 82 after.jpg --out after-sm.jpg
-   sips -Z 720 -s formatOptions 82 before.jpg --out before-sm.jpg
+   sips --resampleWidth 720 -s formatOptions 82 after.jpg --out after-sm.jpg
+   sips --resampleWidth 720 -s formatOptions 82 before.jpg --out before-sm.jpg
    sips -Z 24 after.jpg --out after-lq.jpg
    sips -Z 24 before.jpg --out before-lq.jpg
    ```
@@ -48,6 +48,7 @@ fonts/            шрифти Cormorant Garamond та Inter (woff2)
   Курси для перемикача валют — `rates` (наприклад `EUR: 0.92, UAH: 41.5`).
 - Знижки пакетів — `packages[].discount` (відсотки).
 - Відгуки — масив `reviews` (лише реальні, зі згоди авторів). Блок на головній і пункт «Відгуки» в меню з'являться автоматично.
+- Блок «Працювала з» — масив `team` (лише реальні замовлення). З'явиться на головній і в «Про мене» автоматично.
 - Цифри «Факти» — масив `stats`. Блок з'явиться автоматично.
 
 ## Як переглянути локально
